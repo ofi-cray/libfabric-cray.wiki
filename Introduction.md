@@ -17,7 +17,7 @@ Once you are ready to send in some code, there a few housekeeping items you shou
 * This project is under a dual license: BSD or GPLv2.  If your code contributions can not be given under this license scheme, then we can't accept it.
 * All code submissions must be encumbrance free.  This does not necessarily mean that the code is free of any Intellectual Property, but it does mean that you are granting this project (and subsequently any other open source projects) the right to use that code royalty free in perpetuity in accordance with the patent terms of both the BSD and GPLv2 licenses.
 * All patches should contain a Signed-Off-By: line to indicate your agreement with the above.
-* The coding style of this project resembles that of the linux kernel, please match your contributions to the prevailing style in the files.
+* The coding style of this project resembles that of the [linux kernel](https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/Documentation/CodingStyle), please match your contributions to the prevailing style in the files.
 * Explain anything non-obvious in code comments.  This is especially true of locking changes.
 * This is a shared library that utilizes the [libtool numbering scheme](http://www.sourceware.org/autobook/autobook/autobook_91.html).  Familiarize yourself with libtool and the requirements that warrant a bump in libtool versions and if your changes meet those requirements, clearly spell out why you think we need to rev the library ABI version for your changes.
 * Test your changes, and prior to submission, rebase your work on the tip of the tree and test again just to make sure it still applies/works in case the head of the repo has changed since you started your work.
