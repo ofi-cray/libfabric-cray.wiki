@@ -1,7 +1,3 @@
-% fi_cm(3) Libfabric Programmer's Manual | @VERSION@
-% author
-% @DATE@
-
 # NAME
 
 fi_cm - Connection management operations
