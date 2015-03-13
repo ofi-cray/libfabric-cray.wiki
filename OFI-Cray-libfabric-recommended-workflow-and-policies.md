@@ -32,9 +32,16 @@ If you don't think you'll contribute to or merge from ofiwg, you can skip that o
 
 ### General development
 
-There is a lot of info out there on fetching, merging, committing, etc. so no need to repeat it here.  One thing worth mentioning is that `git pull` is a nice basic shortcut for fetching and merging changes from an upstream remote.  If you have uncommitted changes to your repository, `git pull` will fail and recommend you *commit* or *stash*, so you should be safe.
+In general, you should do work in branches off of your fork.  One notable exception is when merging changes from the upstream ofiwg repository, but this is done nightly by a jenkins job so most people shouldn't have to worry about it.  There's a lot out there about working with branches, so no need to repeat it here, but here's a typical workflow:
 
-Also, in general you should do work in branches off of your fork.  Again, there's already a lot out there about working with branches.
+```
+    % git checkout master
+    % git fetch ofi-cray              # fetch the latest from ofi-cray
+    % git checkout ofi-cray/master    # check out this (remote) branch (this gives you a "detached HEAD")
+    % git merge ofi-cray/master       # merge latest from ofi-cray (fast-forward, i.e., without local commits)
+    % git checkout -d my-new-branch   # create and checkout a new branch
+```
+There is a lot of info out there on fetching, merging, committing, etc. so no need to repeat it here.
 
 ### Pull requests
 
@@ -49,6 +56,21 @@ The only slightly tricky part is the *destination* repository.  Make sure it's p
 
 Use an **@mention** in the pull request text to ask for a review from a particular person (setting the `Assignee` doesn't send a notification to that person).
 
-## Other topics
+We've decided to take a loose stance on squashing and rebasing.  Having multiple commits per pull request is reasonable when it makes sense, but things like commits that fix type-os or small changes to logic should be squashed.  We may revisit this policy later.
 
-We still need to discuss squashing commits and rebasing.
+## Other Policies
+
+OFI WG has decided to adopt the Linux coding standard.  You can perform an automatic check of your patch using a pre-commit hook available [here](https://github.com/sungeunchoi/github-test/blob/master/hooks/pre-commit-linux-coding-style).  You will need to download the Linux patch checker.  See the comments at the top of the script for details.  If you do not already have a pre-commit hook, put the contents of this script into a file called `pre-commit` in the directory `libfabric-cray/.git/hooks`.  Otherwise, just call this script from your existing pre-commit script.
+
+OFI WG requests that all commits contain a Signed-Off-By line.  You can check for this by using the sample commit message hook in `libfabric-cray/.git/hook/commit-msg.sample`.  Just copy that to a file called commit-msg in the same directory and it will check that every commit message contains a Signed-Off-By line.
+
+If either of these checks fail, your commit will fail.
+
+## Copyrights
+
+As per your organization's policies, your organization's copyright can be added at the top of any source file that you touch.  Using a pre-commit script to check for that is also useful.
+
+## Recommended Reading
+
+* [Progit book](https://progit.org)
+* [git documentation](http://git-scm.com/documentation)
