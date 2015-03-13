@@ -54,9 +54,13 @@ These articles on pull request cover most of what you need to know:
 
 The only slightly tricky part is the *destination* repository.  Make sure it's pointing at the correct master (ofiwg/libfabric or ofi-cray/libfabric-cray) depending on where you want to merge your commits.
 
-Use an **@mention** in the pull request text to ask for a review from a particular person (setting the `Assignee` doesn't send a notification to that person).
+Use an **@mention** in the pull request text to ask for a review from a particular person (setting the Assignee doesn't send a notification to that person).
 
 We've decided to take a loose stance on squashing and rebasing.  Having multiple commits per pull request is reasonable when it makes sense, but things like commits that fix type-os or small changes to logic should be squashed.  We may revisit this policy later.
+
+## Issue tracking
+
+Any fix or feature should have an associated github issue opened for it.  This will enable us to better track tasks, as well as making tasks available to all developers.  When you pick up a task, make yourself the Assignee.  When a pull requests closes an issue, mention it in the merge message and the issue will automatically be closed.
 
 ## Other Policies
 
