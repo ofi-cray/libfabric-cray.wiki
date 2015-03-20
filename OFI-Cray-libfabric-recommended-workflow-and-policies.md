@@ -39,7 +39,7 @@ In general, you should do work in branches off of your fork.  One notable except
     % git fetch ofi-cray              # fetch the latest from ofi-cray
     % git checkout ofi-cray/master    # check out this (remote) branch (this gives you a "detached HEAD")
     % git merge ofi-cray/master       # merge latest from ofi-cray (fast-forward, i.e., without local commits)
-    % git checkout -d my-new-branch   # create and checkout a new branch
+    % git checkout -b my-new-branch   # create and checkout a new branch
 ```
 There is a lot of info out there on fetching, merging, committing, etc. so no need to repeat it here.
 
