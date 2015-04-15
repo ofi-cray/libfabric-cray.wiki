@@ -64,7 +64,7 @@ sequence of GNI transactions.  As a result, there need to be upper level transac
 #### Day in the life of a RMA operation - fi_write
 
 ### Diagrams
-* [Relationship between ```gnix_fid_domain```, ```gnix_fid_ep```(RDM), and ```gnix_cm_nic``` and ```gnix_nic``` classes]](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_nic_class.png)
+* [Relationship between ```gnix_fid_domain```, ```gnix_fid_ep```(RDM), and ```gnix_cm_nic``` and ```gnix_nic``` classes](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_nic_class.png)
 * [Relationship betwen ```gnix_fid_ep``` and ```gnix_vc``` classes](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_vc_class.png)
 * [Relationship betwen ```gnix_fid_ep```, ```gnix_vc```, and ```gnix_tme``` classes](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_rcv_class.png)
 
