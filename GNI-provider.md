@@ -1,0 +1,63 @@
+# GNI Libfabric Provider design
+
+This set of wiki pages describes the design of the GNI libfabric provider.  This document assumes the reader has some familiarity with the libfabric API.
+
+## Design Goals
+
+The primary design goals of the GNI libfabric provider are
+* deliver high performance for multi-threaded MPI applications on Intel multi-core processors.  It is anticipated that HPC MPI applications will need to employ multiple levels of parallelism to realize a significant percentage of the peak performance of Intel KNL and follow-on processors.  Consequently, applications will most likely employ shared memory techniques on node (OpenMP, pthreads), while using MPI to exchange data between processes on different nodes, and with a limited number of processes running on the same KNC processor.  The GNI libfabric provider will be designed to allow MPI to open multiple communicaiton portals (RDM EPs/SEPs) within a given MPI process, reducing contention for libfabric internal resources when multiple application threads are accessing network hardware resources concurrently.  This design goal implies thread safety.
+* support the tag matching interface.
+* support asynchronous progress.  the provider's state engine makes progress without the consumer application needing to make calls into libfabric.
+* support RDM and MSG EPs.  The later provide connectivity requirements typical of datacenter applications.
+* support access to lower level Cray XC Aries HW features like the collective engine and hardware performance counters
+* be compatible with checkpointing methodologies such as those based on BLCR.
+
+## Design Constraints
+
+The GNI libfabric provider will be supported on the following Cray software/hardware stacks: Cray XC systems running CLE 5.2 UP02 or higher.  The GNI libfabric provider will not be supported on Cray XE/XK systems.  The provider will be work with jobs launched using the ALPS and SLURM.  The provider will also work with the ALPS pDomain mechanism.
+
+## Release mechanism
+
+The current plan is to release the provider code as part of the libfabric distribution, which in turn will be released as an OFED component.
+
+## High Level Design - Classes
+
+Reflecting the objected oriented structure of libfabric, the GNI provider is organized around a set of classes.  There are four basic types of classes within the GNI provider:
+* top level classes having a one-to-one mapping to libfabric classes: a fabric class, a domain class, an address vector class, etc.  These objects all have ```fid``` in the structure name.  The ```gnix_fid_domain``` class is an example of such an object.
+* The second, lower level type of classes are those that embed one or more GNI handles.  Each of these classes is in some way associated with one or more GNI resources. An example is the gnix_nic object.  This classes are not directly visible to libfabric consumers.
+* A third major type of classes are used to manage data motion transactions: puts, gets, send/recv, etc.  An upper level transaction class maps one to one to libfabric data motion requests.  A lower level transaction class maps one-to-one with a GNI Post or SMSG transaction.  It is possible that multiple lower level transactions can map to a given upper level transaction object.
+* A fourth major type of class maps indirectly to libfabric classes, but is not directly associated with a GNI resource.  An example of this class is the message matching engine.  These classes are essentially independent of the GNI provider and may eventually go into the ```common``` section of libfabric.
+
+### Top Level Classes
+
+The GNI provider must implement a set of top level classes:
+
+* ```gnix_fid_fabric``` - GNI provider implementation of the fabric class.  Event queues and domain objects can be created from a ```gnix_fid_fabric``` object.  The ```ops_open``` method for this class can be used to adjust properties that are inherited by subsequently created domain and EP objects.  This includes number of GNI datagrams (directed and wildcard) that will be allocated for libfabric EP's instantiated using domain objects, as well as datagram timeouts. 
+* ```gnix_fid_domain``` - GNI provider implementation of the domain class.  A domain object has a single parent fabric object.  A ```gnix_fid_domain``` object can be associated with one or ```gnix_nic``` objects.  A ```gnix_fid_domain``` is associated with a given GNI ptag/cookie tuple.
+* ````gnix_fid_ep``` - GNI provider implementation of the EP class.  Currently only the FI_EP_RDM is being actively developed.  A ```gnix_fid_ep``` inherits the ptag/cookie tuple from the ```gnix_fid_domain``` object used to create it.  It is associated with a single ```gnix_cm_nic```.  The gni device addr/cdm_id of this nic constitutes the address for this endpoint.  Likewise, a ```gni_fid_ep``` is associated with a single ```gnix_nic```.  Multiple ```gni_fid_ep``` objects may be associated with the same ```gnix_nic```.  Per the libfabric design, a ```gnix_fid_ep``` can be associated with a send queue, receive queue, completion queue, and for FI_EP_RDM eps, an address vector.
+* ```gnix_fid_eq``` - GNI provider implementation of the event queue class.  This will eventually be used for connection management when FI_EP_MSG EPs are implemented.  It can also be used for error notifications reported by ```GNI_WaitErrorEvents```, as well as for non-blocking address vector insert operations and memory registration.
+* ```gnix_fid_cq``` - GNI provider implementation of the completion queue class.
+* ```gnix_fid_av``` - GNI provider implementation of the address vector class.
+* ```gnix_fid_mem_desc``` - GNI provider implementation of the memory region class.  Note ```gnix_fid_mem_desc``` is somewhat different from the other top level classes in that it as has an embedded GNI handle - a GNI memhndl.
+
+Additional top level classes that will eventually be implemented include a completion counter class and wait object class.
+
+###  Lower Level Classes
+
+The upper level classes use lower level classes to interface to GNI.
+
+* ```gnix_cm_nic``` - class that defines the provider address for FI_EP_RDM endpoints.  Each ```gnix_cm_nic``` has a unique address consisting of the cookie/gni nic address/cdm_id.  Objects of this class are also associated with a GNI datagram subsystem used to exchange data needed to set up GNI SMSG connections.  Each ```gnix_fid_ep``` of type FI_EP_RDM has an associated ```gnix_cm_nic``` object.
+* ```gnix_nic``` - class that maps to a GNI FMA descriptor.  A given ```gnix_nic``` has a particular ptag/cookie.  When a ```gnix_fid_ep``` object is created, it is associated with a ```gnix_nic``` with a ptag/cookie that matches the ptag/cookie it inherited from the domain object used to create it.  If no ```gnix_nic``` with this ptag/cookie exists, one is created.  Each ```gnix_fid_ep``` is associated with one ```gnix_nic```.  For purposes of bookkeeping, a ```gnix_nic``` is also associated with one or more domains.  Once all domains referencing a given ```gnix_nic``` are destroy, the ```gnix_nic``` is also destroyed.  This is intended to facilitate support for features like checkpoint/restart.
+* ```gnix_vc``` - class for managing GNI SMSG based messaging.  This class embeds a GNI EP.  For FI_EP_RDM type endpoints, a vector (or hash table) of ```gnix_vc``` objects is maintained. In this case the SMSG connections are established using the ```gnix_cm_nic``` associated with the EP.  A ```gnix_vc``` object has an associated send queue for fabric level send requests, send queue for tagged send requests, and a queue for fenced RMA/atomic ops.
+* ```gnix_tme``` - class for managing fabric-level receive requests, whether tagged or untagged.  An object of this class maintains a posted receive queue and an unexpected queue.  For FI_EP_MSG EP's, a single gnix_tme object is used, while a table of of gnix_tme objects is associated with a FI_EP_RDM type EP.
+
+### Transaction Management
+
+* [Dependency Graphs](https://github.com/hpc/mpi_reinit/wiki/ReInit-Dependency-Graphs)
+* [DG Descriptions](https://github.com/hpc/mpi_reinit/wiki/ReInit-Description)
+
+#### Issues and Implementation Specifics
+* [Fault Tolerance Issues](https://github.com/hpc/mpi_reinit/wiki/Fault-Tolerance-Issues)
+* [MPI standard considerations](https://github.com/hpc/mpi_reinit/wiki/MPI-standard-considerations)
+* [Re-Init vs Checkpoint/Restart](https://github.com/hpc/mpi_reinit/wiki/Why-Reinit)
+
