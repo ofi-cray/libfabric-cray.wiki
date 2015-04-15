@@ -15,7 +15,7 @@ The primary design goals of the GNI libfabric provider are
 
 ## Design Constraints
 
-The GNI libfabric provider will be supported on the following Cray software/hardware stacks: Cray XC systems running CLE 5.2 UP02 or higher.  The GNI libfabric provider will not be supported on Cray XE/XK systems.  The provider will work with jobs launched using the ALPS and SLURM.  The provider will also work with the ALPS pDomain mechanism.
+The GNI libfabric provider will be supported on the following Cray software/hardware stacks: Cray XC systems running CLE 5.2 UP02 or higher.  The GNI libfabric provider will not be supported on Cray XE/XK systems.  The provider will work with jobs launched using the ALPS and SLURM.  The provider will also work with the ALPS pDomain mechanism.  The provider will also work with CCM.
 
 ## Release process
 
