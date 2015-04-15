@@ -1,6 +1,7 @@
 # GNI Libfabric Provider Status
 
-This wiki page tracks the status of the various subsystems of the Libfabric provider
+This wiki page tracks the status of the various subsystems of the Libfabric provider in a git wiki page kind of way.
+
 
 | Subsystem/class   |  Dependencies  |  Status | owner(s)  |
 |---|---|---|:-:|
