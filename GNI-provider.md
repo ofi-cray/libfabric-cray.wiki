@@ -6,6 +6,7 @@ This set of wiki pages describes the design of the GNI libfabric provider.  This
 
 The primary design goals of the GNI libfabric provider are
 * deliver high performance for multi-threaded MPI applications on Intel multi-core processors.  It is anticipated that HPC MPI applications will need to employ multiple levels of parallelism to realize a significant percentage of the peak performance of Intel KNL and follow-on processors.  Consequently, applications will most likely employ shared memory techniques on node (OpenMP, pthreads), while using MPI to exchange data between processes on different nodes, and with a limited number of processes running on the same KNC processor.  The GNI libfabric provider will be designed to allow MPI to open multiple communicaiton portals (RDM EPs/SEPs) within a given MPI process, reducing contention for libfabric internal resources when multiple application threads are accessing network hardware resources concurrently.  This design goal implies thread safety.
+* deliver performance within an MPI implementation comparable to performance obtained using GNI directly in the implementation
 * support the tag matching interface.
 * support asynchronous progress.  the provider's state engine makes progress without the consumer application needing to make calls into libfabric.
 * support RDM and MSG EPs.  The later provide connectivity requirements typical of datacenter applications.
@@ -62,11 +63,8 @@ sequence of GNI transactions.  As a result, there need to be upper level transac
 #### Day in the life of a long(rendezvous) fi_send/fi_recv
 #### Day in the life of a RMA operation - fi_write
 
-* [Dependency Graphs](https://github.com/hpc/mpi_reinit/wiki/ReInit-Dependency-Graphs)
-* [DG Descriptions](https://github.com/hpc/mpi_reinit/wiki/ReInit-Description)
-
-#### Issues and Implementation Specifics
-* [Fault Tolerance Issues](https://github.com/hpc/mpi_reinit/wiki/Fault-Tolerance-Issues)
-* [MPI standard considerations](https://github.com/hpc/mpi_reinit/wiki/MPI-standard-considerations)
-* [Re-Init vs Checkpoint/Restart](https://github.com/hpc/mpi_reinit/wiki/Why-Reinit)
+### Diagrams
+* [Relationship between ```gnix_fid_domain```, ```gnix_fid_ep```(RDM), and ```gnix_cm_nic``` and ```gnix_nic``` classes]](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_nic_class.png)
+* [Relationship betwen ```gnix_fid_ep``` and ```gnix_vc``` classes](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_vc_class.png)
+* [Relationship betwen ```gnix_fid_ep```, ```gnix_vc```, and ```gnix_tme``` classes](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_rcv_class.png)
 
