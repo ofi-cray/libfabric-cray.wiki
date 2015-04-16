@@ -53,7 +53,7 @@ The upper level classes use lower level classes to interface to GNI.
 * ```gnix_vc``` - class for managing GNI SMSG based messaging.  This class embeds a GNI endpoint.  For FI_EP_RDM type endpoints, a vector (or hash table) of ```gnix_vc``` objects is maintained. In this case the SMSG connections are established using the ```gnix_cm_nic``` associated with the EP.  A ```gnix_vc``` object has an associated send queue for fabric level send requests, send queue for tagged send requests, and a queue for fenced RMA/atomic ops.  The relationship between ```vnix_vc``` objects and upper level GNI provider objects is illustrated below
 ![](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_vc_class.png).
 * ```gnix_tme``` - class for managing fabric-level receive requests, whether tagged or untagged.  An object of this class maintains a posted receive queue and an unexpected queue.  For FI_EP_MSG EP's, a single gnix_tme object is used, while a table of of gnix_tme objects is associated with a FI_EP_RDM type EP.  The relationship of a ```gnix_tme``` object with a ```gnix_fid_ep``` object and a table of ```gnix_vc``` objects is illustrated below
-![](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_rcv_class.png).
+![](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_rcv_object.png).
 
 ## Transaction Management
 
@@ -69,5 +69,5 @@ sequence of GNI transactions.  As a result, there need to be upper level transac
 ### Diagrams
 * [Relationship between ```gnix_fid_domain```, ```gnix_fid_ep```(RDM), and ```gnix_cm_nic``` and ```gnix_nic``` classes](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_nic_class.png)
 * [Relationship betwen ```gnix_fid_ep``` and ```gnix_vc``` classes](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_vc_class.png)
-* [Relationship betwen ```gnix_fid_ep```, ```gnix_vc```, and ```gnix_tme``` classes](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_rcv_class.png)
+* [Relationship betwen ```gnix_fid_ep```, ```gnix_vc```, and ```gnix_tme``` classes](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_rcv_object.png)
 
