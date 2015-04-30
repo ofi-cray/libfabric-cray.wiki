@@ -77,11 +77,12 @@ According to the fi_domain man page, the GNI provider will need to insure progre
 For event queues, the GNI provider will progress control operations.  Note that currently, although the EQ object is implemented in the gni provider, it is not being used - there are no GNI provider bind operations which will currently succeed in binding an EQ to another libfabric object.
 
 GNI data operations will need to be progressed when an application waits or reads Completion Queues objects - ```gnix_fid_cq```, or Counter objects.  Counter objects are currently not implemented in the GNI provider.  In order to progress data operations, the underlying ```gnix_nic```'s  TX and RX CQs will need to be polled, and any backlog of queued data control operations will need to be progressed.  Since one of the design goals of the GNI provider is to provide good thread-hot support,  progression needs to be done in a way that avoids contention for locks within the provider when, for example,  multiple threads may be reading from different ```gnix_fid_cq```s or counters.  The approach currently under consideration for progressing ```gnix_fid_cq``` objects is to have a linked list of all underlying ```gnix_nic```'s associated with the ```gnix_fid_cq```.  Elements are added to this list as a ```gnix_fid_cq``` object is bound to different ```gnix_fid_ep```'s.  As part of the libfabric level CQ read operation, the underlying GNI CQ's associated with each of these ```gnix_nic``` objects is polled - ```GNI_CqGetEvent``` and resulting GNI CQEs are processed.  When the Counter objects are implemented, a similar approach can be taken.  By using this approach, a thread-hot MPI implementation for example, can create a separate libfabric level CQ for eeach FI_EP_RDM endpoint it creates.  When different threads poll different the different ```gnix_fid_cq``` objects, there should not be contention between threads within the provider.  This use case is illustrated in the following diagram:
-![](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_cq_object.png).
+![](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_cq_class.png).
 
 
 ## Diagrams
 * [Relationship between ```gnix_fid_domain```, ```gnix_fid_ep```(RDM), and ```gnix_cm_nic``` and ```gnix_nic``` classes](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_nic_class.png)
-* [Relationship betwen ```gnix_fid_ep``` and ```gnix_vc``` classes](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_vc_class.png)
-* [Relationship betwen ```gnix_fid_ep```, ```gnix_vc```, and ```gnix_tme``` classes](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_rcv_object.png)
+* [Relationship between ```gnix_fid_ep``` and ```gnix_vc``` classes](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_vc_class.png)
+* [Relationship between ```gnix_fid_ep```, ```gnix_vc```, and ```gnix_tme``` classes](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_rcv_object.png)
+* [Relationship between ```gnix_fid_cq```, ```gnix_fid_ep```, and ```gnix_nic``` classes](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_cq_class.png)
 
