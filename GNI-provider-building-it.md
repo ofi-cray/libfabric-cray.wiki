@@ -1,4 +1,4 @@
-# This page includes some tips for building and testing the GNI provider
+## This page includes some tips for building and testing the GNI provider
 
 ## Building gotchas
 
