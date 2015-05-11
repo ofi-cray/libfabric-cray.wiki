@@ -64,11 +64,42 @@ Any fix or feature should have an associated github issue opened for it.  This w
 
 ## Other Policies
 
+### Coding standard
 OFI WG has decided to adopt the Linux coding standard.  You can perform an automatic check of your patch using a pre-commit hook available [here](https://github.com/sungeunchoi/github-test/blob/master/hooks/pre-commit-linux-coding-style).  You will need to download the Linux patch checker.  See the comments at the top of the script for details.  If you do not already have a pre-commit hook, put the contents of this script into a file called `pre-commit` in the directory `libfabric-cray/.git/hooks`.  Otherwise, just call this script from your existing pre-commit script.
 
 OFI WG requests that all commits contain a Signed-Off-By line.  You can check for this by using the sample commit message hook in `libfabric-cray/.git/hook/commit-msg.sample`.  Just copy that to a file called commit-msg in the same directory and it will check that every commit message contains a Signed-Off-By line.
 
 If either of these checks fail, your commit will fail.
+
+### Reference counting
+Reference counting should be handled in the same manner as in the kernel. If a structure could be referenced from within another structure, the reference count of the original structure should be increased. When the reference would become invalid, the reference count should be decreased. 
+
+```C 
+struct A {
+    /* attributes */
+}
+
+struct B {
+    struct A *ptr;
+    /* attributes */
+}
+
+void alloc_container(struct B *container, struct A *other)
+{
+    container->ptr = other;
+    atomic_inc(&other->reference_count);
+}
+
+void free_container(struct B *container)
+{
+    atomic_dec(&container->ptr->reference_count);
+    container->ptr = NULL;
+}
+```
+
+### Naming conventions / Underscore policy
+
+Globally available functions and variables should be prefixed with the 'gnix\_' prefix. Functions and variables that are only available within the provider should be prefixed with a '\_gnix'. Functions and variables that are only available to the local file should be prefixed with a double underscore('\_\_'). Care should be taken to ensure the local file functions and variables are also static to prevent naming collisions.  
 
 ## Copyrights
 
