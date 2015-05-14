@@ -60,6 +60,12 @@ The upper level classes use lower level classes to interface to GNI.
 The wide variety of transactions defined by the libfabric API - rdma read/write, send/recv, tagged send/recv, and atomic operations - cannot be mapped directly to underlying ```GNI_PostFma```, ```GNI_PostRdma```, and ```GNI_SmsgSend``` primitives. In the general case, a given libfabric transaction may involve a
 sequence of GNI transactions.  As a result, there need to be upper level transaction management classes that map directly to libfabric transactions, and an underlying class which maps to GNI transations.  The ```gnix_fab_req``` class is used track libfabric level transactions issued by the libfabric consumer.  Individual ```GNI_Post(Fma/Rdma)``` and ```GNI_SmsgSend``` requests are tracked using objects of the ```gnix_tx_descriptor``` class.  A set of ```gnix_tx_descriptor``` objects are allocated for each ```gnix_nic```.  A pool of ```gnix_tx_descriptor``` objects is associated with each ```gnix_nic``` object.  The number of these descriptors is limited, in order to avoid overruning of the GNI TX CQ associated with the ```gnix_nic``` object.  In contrast, the number of oustanding ```gnix_fab_req``` objects for a given domain is potentially unbounded, especially if target consumers of the provider are unable to handle returning ```-FI_EAGAIN``` from libfabric transaction calls.
 
+## Connection Management for FI_EP_RDM type endpoints
+
+The libfabric FI_EP_RDM endpoint type is, from the libfabric consumer's standpoint, connectionless.  However, because GNI SMSG is connection oriented, and is the most efficient way of sending modest size messages (up to a few KBs in size), the GNI provier must do connection management internally for this endpoint type.
+
+![](https://github.com/ofi-cray/libfabric-cray/wiki/active_vc_connect_fc.png).
+
 ### Transaction Management Examples
 
 #### Day in the life of a short(eager) fi_send/fi_recv
@@ -85,5 +91,3 @@ GNI data operations will need to be progressed when an application waits or read
 * [Relationship between ```gnix_fid_ep``` and ```gnix_vc``` classes](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_vc_class.png)
 * [Relationship between ```gnix_fid_ep```, ```gnix_vc```, and ```gnix_tme``` classes](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_rcv_object.png)
 * [Relationship between ```gnix_fid_cq```, ```gnix_fid_ep```, and ```gnix_nic``` classes](https://github.com/ofi-cray/libfabric-cray/wiki/gnix_cq_class.png)
-
-testing
