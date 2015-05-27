@@ -62,6 +62,12 @@ We've decided to take a loose stance on squashing and rebasing.  Having multiple
 
 Any fix or feature should have an associated github issue opened for it.  This will enable us to better track tasks, as well as making tasks available to all developers.  When you pick up a task, make yourself the Assignee.  When a pull requests closes an issue, mention it in the merge message and the issue will automatically be closed.
 
+### Testing
+
+New features should be accompanied by new Criterion unit tests whenever possible, or an explanation why it is not possible.
+
+The minimum required testing for any pull request is a complete successful run of `gnitest`.
+
 ## Other Policies
 
 ### Coding standard
