@@ -9,4 +9,23 @@
 
 * unload the ATP module, it messes with our cray_runall.sh and auxiliary testing scripts.
 
+## Building on NERSC Edison system
+
+* First don't bother building on hopper, as the GNI libfabric provider doesn't work on Cray XE/XK systems (at least not for typical system setups where jobs run using something called the NTT hardware).
+
+* You will need to install your own autotools, the autoconf, automake, and libtool modules at NERSC don't work because they libtool macros needed by aclocal are installed in a different directory than where aclocal expects them.  A known combination of tools which works is
+
+** automake 1.14
+** autoconf 2.69
+** libtool 2.4
+
+These packages should all be installed into the same location, i.e. you should use the same --prefix=MYINSTALLDIR when configuring/installing all three packages.
+
+* Once you installed the packages and made sure that the MYINSTALLDIR/bin is at the front of your PATH, you're almost there.  From the top level directory of your libfabric-cray clone do:
+** ./autogen.sh
+** ./configure --prefix=MY_LIBFABRIC_TEST_INSTALL_DIR
+** make install
+
+
+
 
