@@ -1,5 +1,3 @@
-# Debugging gnitest using lgdb
-
 This page describes how to use the Cray Line Mode Parallel Debugger (lgdb) to debug gnitest.  See the man page or use `help` in lgdb for additional info on commands.
 
 ***
