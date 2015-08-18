@@ -59,4 +59,4 @@ Breakpoints can be set as usual, though if you set them in `gdbmode`, you may se
 
     a{0}: Debugger error: Hit unknown breakpoint!
 
-This is to warn you that when you exit out of `gdbmode`, lgdb will be in an unknown state.  When debugging gnites, we can ignore this error, since we won't exit out of `gdbmode` without also wanting to quit debugging.
+This is to warn you that when you exit out of `gdbmode`, lgdb will be in an unknown state.  When debugging gnitest, we can ignore this error, since we won't exit out of `gdbmode` without also wanting to quit debugging.
