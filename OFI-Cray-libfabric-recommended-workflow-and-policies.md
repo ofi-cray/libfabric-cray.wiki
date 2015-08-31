@@ -66,7 +66,7 @@ Any fix or feature should have an associated github issue opened for it.  This w
 
 New features should be accompanied by new Criterion unit tests whenever possible, or an explanation why it is not possible.  Roughly speaking, each individual unit test should not run for more than one minute.
 
-The minimum required testing for any pull request is a complete successful run of `gnitest`.
+The minimum required testing for any pull request is a complete successful run of `gnitest`.  For more information on building `gnitest`, see the [wiki](https://github.com/ofi-cray/libfabric-cray/wiki/Building-and-running-the-unit-tests-(gnitest)).
 
 ## Other Policies
 
