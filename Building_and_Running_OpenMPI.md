@@ -29,7 +29,7 @@ you will need to configure Open MPI as follows
 
 First you will need to build an MPI app using Open MPI's compiler wrapper:
 
-    % export PATH=$ompi_install_dir/bin:${PATH}
+    % export PATH=ompi_install_dir/bin:${PATH}
     % mpicc -o my_app my_app.c
 
 On Tiger, the application can be launched using srun:
