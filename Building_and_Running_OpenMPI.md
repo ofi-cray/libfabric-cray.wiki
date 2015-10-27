@@ -1,4 +1,4 @@
-This page describes how to build and run Open MPI to test the libfabric GNI provider
+This page describes how to build and run Open MPI to test the libfabric GNI provider.
 It is assumed the user is building Open MPI on a Cray XC system like tiger or edision/cori,
 and that you have built and installed a copy of libfabric.
 
