@@ -65,4 +65,3 @@ can be used
 
     % cd mpi/pt2pt
     % srun -n 2 -N 2 ./osu_latency
-
