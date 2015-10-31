@@ -4,7 +4,7 @@ From your libfabric-cray directory:
 
      % [srun|aprun] ... /path/to/valgrind \
        --suppressions=./prov/gni/contrib/gnitest.supp \
-       --trace-children=yes --leak-check=full> \
+       --trace-children=yes <--leak-check=full> \
        ./prov/gni/test/gnitest ... <--no-early-exit>
 
 If you want more details about the particular memory leaks, use the `--leak-check=full` flag to valgrind.  This will give you a stack trace at the time the memory was allocated, which sometimes can be enough to help plug the leak.
