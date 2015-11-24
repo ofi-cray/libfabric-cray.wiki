@@ -23,7 +23,7 @@ the Cray compiler.
 Note if you are wanting to run MPI multi-threaded tests which use MPI_THREAD_MULTIPLE,
 you will need to configure Open MPI as follows
 
-    % ./configure --prefix=ompi_install_dir --with-libfabric=your_libfabric_install_dir --enable-mpi-thread-multiple
+    % ./configure --prefix=ompi_install_dir --with-libfabric=your_libfabric_install_dir --enable-mpi-thread-multiple --disable-dlopen
 
 ## Running Open MPI with libfabric
 
