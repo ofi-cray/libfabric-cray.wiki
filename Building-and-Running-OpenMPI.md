@@ -17,7 +17,7 @@ the Cray compiler.
     % cd ompi
     % ./autogen.pl
     % module load PrgEnv-gnu
-    % ./configure --prefix=ompi_install_dir --with-libfabric=your_libfabric_install_dir 
+    % ./configure --prefix=ompi_install_dir --with-libfabric=your_libfabric_install_dir --disable-dlopen
     % make -j 8 install
 
 Note if you are wanting to run MPI multi-threaded tests which use MPI_THREAD_MULTIPLE,
