@@ -4,9 +4,21 @@ GNI provider with Open MPI.  Results are obtained either on the NERSC systems
 (edison/cori) or tiger.
 
 To keep things simple for initial testing of the provider, the osu
-tests were run on just 1 and 2 nodes, up to 24 ranks per node.
+tests were run on 1,2 and 4 nodes (where applicable), up to 24 ranks per node.
 
-Most recent results obtained on 11/19/15.
+Most recent results obtained on 11/24/15.
+
+## Point-to-point
+
+| test | status   |  comments |
+|---|---|---|
+| osu_latency | passing | |
+| osu_bw | passing | |
+| osu_bibw | passing | |
+| osu_mbw_mr | passing | works with multiple pairs |
+| osu_multi_lat | passing | works with multiple pairs |
+
+## Collectives
 
 | test | status   |  comments |
 |---|---|---|
