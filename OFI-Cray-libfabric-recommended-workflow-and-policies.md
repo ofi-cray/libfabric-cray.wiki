@@ -41,6 +41,8 @@ In general, you should do work in branches off of your fork.  One notable except
     % git merge ofi-cray/master       # merge latest from ofi-cray (fast-forward, i.e., without local commits)
     % git checkout -b my-new-branch   # create and checkout a new branch
 ```
+Remember that your commits will most likely eventually get pushed [upstream](https://github.com/ofiwg/libfabric).  The policy of the ofwig group is that all commits should be signed-off.  You can easily make sure that all your commits get signed off by using the ```-s``` option to ```git commit```. Also, to make it easier for the community developers to tell whether or not your commit(s) impact just the GNI provider, always in the first comment line of your commit, prepend ```prov/gni:``` if that is the case.  Try to avoid intermingling code changes to the GNI provider with changes to common code.  
+
 There is a lot of info out there on fetching, merging, committing, etc. so no need to repeat it here.
 
 ### Pull requests
