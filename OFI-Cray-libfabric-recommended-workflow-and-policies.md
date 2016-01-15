@@ -70,6 +70,8 @@ New features should be accompanied by new Criterion unit tests whenever possible
 
 The minimum required testing for any pull request is a complete successful run of `gnitest`.  For more information on building `gnitest`, see the [wiki](https://github.com/ofi-cray/libfabric-cray/wiki/Building-and-running-the-unit-tests-(gnitest)).
 
+In addition, for significant changes, please run the OSU MPI microbenchmarks against your changes using this [script] (https://github.com/ofi-cray/fab-utils/blob/master/scripts/benchmarks/run_osu).  You will need to build Open MPI and the OSU microbenchmarks (info [here](https://github.com/ofi-cray/libfabric-cray/wiki/Building-and-Running-OpenMPI)).
+
 ## Other Policies
 
 ### Coding standard
