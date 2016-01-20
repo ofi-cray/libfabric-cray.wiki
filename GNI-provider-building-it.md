@@ -9,9 +9,7 @@
 
 * unload the ATP module, it messes with our cray_runall.sh and auxiliary testing scripts.
 
-## Building on NERSC Edison system
-
-First don't bother building on hopper, as the GNI libfabric provider doesn't work on Cray XE/XK systems (at least not for typical system setups where jobs run using something called the NTT hardware).
+## Building on NERSC Edison/Cori systems
 
 Make sure you have the PrgEnv-gnu loaded.
 
@@ -29,6 +27,6 @@ Once you installed the packages and made sure that the MYINSTALLDIR/bin is at th
 * ./configure --prefix=MY_LIBFABRIC_TEST_INSTALL_DIR
 * make install
 
-
+As a sanity check, you may wish to configure to build the criterion tests.  See [Building-and-running-the-unit-tests-(gnitest)](https://github.com/ofi-cray/libfabric-cray/wiki/Building-and-running-the-unit-tests-(gnitest))
 
 
