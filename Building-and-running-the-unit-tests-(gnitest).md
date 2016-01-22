@@ -5,3 +5,6 @@ All unit tests run on a single node; data transfer operations happen between dif
 Note that as of version 2.2.0, by default criterions runs tests in parallel across the cores of your machine.  Our unit tests were not designed to do that (e.g., because they may consume all the NIC resources on a node), so the tests must be run with concurrency 1.  The `run_gnitest` script does this for you, but if you run `gnitest` by hand, you need to pass the `-j1`.  Alternatively, you can set the environment variable `CRITERION_JOBS=1` in your shell.
 
 A successful run of `gnitest` is required for all pull requests.
+
+## Building the Criterion tests on NERSC edison/cori systems
+
