@@ -8,3 +8,4 @@ A successful run of `gnitest` is required for all pull requests.
 
 ### Building the Criterion tests on NERSC edison/cori systems
 
+There is a criterion v2.2.0 + patches installed on edison/cori.  Use the following configure option to pick up the Criterion version installed on Cori/Edison:`--with-criterion=/global/homes/h/hpp/criterion_install`.
