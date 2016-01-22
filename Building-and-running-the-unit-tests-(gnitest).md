@@ -6,5 +6,5 @@ Note that as of version 2.2.0, by default criterions runs tests in parallel acro
 
 A successful run of `gnitest` is required for all pull requests.
 
-## Building the Criterion tests on NERSC edison/cori systems
+### Building the Criterion tests on NERSC edison/cori systems
 
