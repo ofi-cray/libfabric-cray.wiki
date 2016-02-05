@@ -1,0 +1,23 @@
+### Setting up gperftools
+* Change to the directory that contains your libfabric build and source directories.
+* Clone gperftools: `git clone https://github.com/gperftools/gperftools.git`
+* Build gperftools:
+`mkdir gperftools-build && ./autogen.sh && ./configure --prefix=$PWD/gperftools-build && make -j install`
+* Add pprof to your path:
+`export PATH=$PWD/gperftools-build/bin:$PATH`
+
+
+### Creating an executable for the CPU profiler from gperftools
+* We need to manually compile a separate source file with a main function since pprof uses the binary to generate the profiling output.  Using gnitest as the binary does not work.  Here is an example of how the source code should look https://github.com/ofi-cray/libfabric-cray/tree/master/prov/gni/contrib/buddy_test.c.  Note that you need to include `<gperftools/profiler.h>`.
+* Once you have your source code and your calls to `ProfilerStart("name.prof") and ProfilerStop()` where you want them and have built libfabric in `$PWD/libfabric-build` compile it like this on tiger:
+`gcc -Wall ``pkg-config cray-ugni --cflags --libs`` ``pkg-config cray-gni-headers --cflags --libs`` ``pkg-config cray-udreg --cflags --libs`` -I $PWD/gperftools-build/include/ -I $PWD/libfabric-cray/include/ -I $PWD/prov/gni/include/ -L$PWD/libfabric-build/lib/ -L$PWD/gperftools-build/lib/ -I $PWD/libfabric-cray -lfabric -lprofiler buddy_test.c -o buddy_test $PWD/libfabric-build/lib/libfabric.a`
+
+### Running the executable
+* Specify the name of the profile file and the frequency
+`export CPUPROFILE=buddy.test && CPUPROFILE_FREQUENCY=1000000`
+* Run it
+
+### Using pprof
+`pprof --text a.out buddy.test`
+
+There are many more output types and additional options for using the profiler that can be found here: http://htmlpreview.github.io/?https://github.com/gperftools/gperftools/blob/master/doc/cpuprofile.html.
