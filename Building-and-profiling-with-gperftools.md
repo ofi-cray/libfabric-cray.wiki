@@ -14,7 +14,7 @@
 
 ### Running the executable
 * Specify the name of the profile file and the frequency
-`export CPUPROFILE=buddy.test && CPUPROFILE_FREQUENCY=1000000`
+`export CPUPROFILE=buddy.test && export CPUPROFILE_FREQUENCY=1000000`
 * Run it
 
 ### Using pprof
