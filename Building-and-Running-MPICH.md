@@ -14,7 +14,7 @@ First, if you don't already have a clone of MPICH
 
 Next, configure and build/install MPICH.  There has to be some hacking done to get
 MPICH to work with Cray PMI.  The goal is to build MPICH such that it uses libfabric
-and works with aprun or srun as the job launcher.  Note you will need libtool 2.4.6
+and works with aprun or srun as the job launcher.  Note you will need libtool 2.4.4
 or higher to keep MPICH's configury happy.
 
 Get the Cray PMI related [patch file](https://gist.github.com/hppritcha/c0b074ff9f985b0ab0f0)
