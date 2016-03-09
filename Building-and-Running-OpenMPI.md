@@ -10,7 +10,7 @@ First, if you don't already have a clone of Open MPI
 
     % git clone https://github.com/open-mpi/ompi.git
 
-This is the OMPI development repository.  If you want a more stable version, use https://github.com/open-mpi/ompi-release.git.  Checkout the latest non-dev branch (e.g., v2.x).
+This is the OMPI development repository.  If you want a more stable version, use https://github.com/open-mpi/ompi-release.git.  Don't use the default branch (v1.10).  Checkout the latest non-dev branch (e.g., v2.x).
 
 Next, configure and build/install Open MPI.
 Note you will not want to try to build the Open MPI using
