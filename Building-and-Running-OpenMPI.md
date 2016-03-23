@@ -34,6 +34,10 @@ First you will need to build an MPI app using Open MPI's compiler wrapper:
     % export PATH=ompi_install_dir/bin:${PATH}
     % mpicc -o my_app my_app.c
 
+To make sure you are using Open MPI's ofi mtl set the following:
+
+    % export OMPI_MCA_pml=cm
+
 On Tiger, the application can be launched using srun:
 
     % srun -n 2 -N 2 ./my_app
