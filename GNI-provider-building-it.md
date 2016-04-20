@@ -2,7 +2,7 @@
 
 ## Building gotchas
 
-* make sure you are building with GNU C, i.e. make sure the PrgEnv-gnu module is loaded.
+* make sure you are building with GNU C, i.e. make sure the PrgEnv-gnu module is loaded.  You will need this to pick up recent versions of gcc.  The GNI provider requires gcc 4.9 or higher.
 * you will need newer versions of automake, etc. than are available by default on Cray CLE 5.X (sles11sp3) systems.  Cray developers can use the autotools, etc. installed in /cray/css/users/sungeun/local/bin.
 
 ## Testing script gotchas
