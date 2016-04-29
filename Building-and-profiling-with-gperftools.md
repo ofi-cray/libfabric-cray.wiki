@@ -16,6 +16,7 @@ We need to build libfabric and the application with the gcc flag `-fno-omit-fram
 * Building libfabric
 `./autogen.sh && ./configure CFLAGS="-fno-omit-frame-pointer" --prefix="$PWD/libfabric-test" && make clean && make -j install`
 * Building the application (osu-microbenchmarks-5.0 in this case)
+Don't forget to include gperftools/gperftools.h wrap the section of code you're interested in in ProfilerStart("ProfileName.prof") and ProfilerStop() before compiling the application.  Remember that if the job runs multiple ranks and the ProfileName.prof is named the same for each rank the last rank to run will stomp on all the other ranks profiles.
 `./configure CFLAGS=-fno-omit-frame-pointer CC=mpicc CPPFLAGS=-I"$PWD/gperftools-build/include/" LDFLA
 GS=-L"$PWD/lib/" LIBS=-lprofiler`
 
