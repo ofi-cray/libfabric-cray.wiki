@@ -27,11 +27,11 @@ Once you installed the packages and made sure that the MYINSTALLDIR/bin is at th
 * ./configure --prefix=MY_LIBFABRIC_TEST_INSTALL_DIR
 * make install
 
+As a sanity check, you may wish to configure to build the criterion tests.  See [Building-and-running-the-unit-tests-(gnitest)](https://github.com/ofi-cray/libfabric-cray/wiki/Building-and-running-the-unit-tests-(gnitest))
+
 Example configure command with common options for gni provider debug/test:
-* ./configure --prefix=MY_LIBFABRIC_TEST_INSTALL_DIR --with-criterion=/cray/css/users/sungeun/local --enable-debug --enable-gni=yes --disable-udp --disable-sockets --disable-rxm --no-create --no-recursion 
+* `./configure --prefix=MY_LIBFABRIC_TEST_INSTALL_DIR --with-criterion=/cray/css/users/sungeun/local --enable-debug --enable-gni=yes --disable-udp --disable-sockets --disable-rxm --no-create --no-recursion`
 
 Add `--enable-direct=gni` for building direct.
-
-As a sanity check, you may wish to configure to build the criterion tests.  See [Building-and-running-the-unit-tests-(gnitest)](https://github.com/ofi-cray/libfabric-cray/wiki/Building-and-running-the-unit-tests-(gnitest))
 
 
