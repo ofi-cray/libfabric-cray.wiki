@@ -17,3 +17,8 @@ Currently, [fabtests](https://github.com/ofiwg/fabtests) does not work out of th
 - [fabtests-cray](https://github.com/ofi-cray/fabtests-cray): We have forked the upstream fabtests repository and added a script called `cray_runall.sh` that runs as many of the existing fabtests as possible (given the launch capabilities) as well as a few other benchmarks we've added.   It also includes `cray_runall_expected_failures` and `cray_runall_intermittent_failures` to indicate which tests are expected to fail.
 
 - gnitest: We have a large number of unit tests in this repository used for development purposes.  Running them requires the [Criterion](https://github.com/Snaipe/Criterion) unit testing framework.  See [this wiki page](https://github.com/ofi-cray/libfabric-cray/wiki/Building-and-running-the-unit-tests-(gnitest)) for information on how to build and run the unit tests.
+
+# Other developer resources
+
+- Getting started: [Workflow and policies](https://github.com/ofi-cray/libfabric-cray/wiki/OFI-Cray-libfabric-recommended-workflow-and-policies)
+- IRC channel: #ofi-cray (chat.freenode.net)
