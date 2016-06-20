@@ -38,6 +38,10 @@ To make sure you are using Open MPI's ofi mtl set the following:
 
     % export OMPI_MCA_pml=cm
 
+In addition, it is recommended to disable other portions of Open MPI that may also be using GNI. To do this, set the following environment variable:
+
+    % export OMPI_MCA_btl=self,vader,tcp
+
 On Tiger, the application can be launched using srun:
 
     % srun -n 2 -N 2 ./my_app
