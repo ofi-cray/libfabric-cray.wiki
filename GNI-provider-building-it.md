@@ -23,9 +23,11 @@ These packages should all be installed into the same location, i.e. you should u
 
 Once you installed the packages and made sure that the MYINSTALLDIR/bin is at the front of your PATH, you're almost there.  From the top level directory of your libfabric-cray clone do:
 
-* ./autogen.sh
-* ./configure --prefix=MY_LIBFABRIC_TEST_INSTALL_DIR
-* make install
+```
+./autogen.sh
+./configure --prefix=MY_LIBFABRIC_TEST_INSTALL_DIR
+make install
+```
 
 As a sanity check, you may wish to configure to build the criterion tests.  See [Building-and-running-the-unit-tests-(gnitest)](https://github.com/ofi-cray/libfabric-cray/wiki/Building-and-running-the-unit-tests-(gnitest))
 
