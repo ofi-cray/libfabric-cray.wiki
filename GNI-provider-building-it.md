@@ -29,3 +29,5 @@ Once you installed the packages and made sure that the MYINSTALLDIR/bin is at th
 
 As a sanity check, you may wish to configure to build the criterion tests.  See [Building-and-running-the-unit-tests-(gnitest)](https://github.com/ofi-cray/libfabric-cray/wiki/Building-and-running-the-unit-tests-(gnitest))
 
+Note on many Cray systems (esp. with CLE 6) there are sufficient ibverbs related components installed to cause the libfabric configure to try to build the verbs provider, but in fact that is not the case.  To avoid build problems, it may be necessary to add the ```--disable-verbs``` option to the configure line.
+
