@@ -58,6 +58,12 @@ following
 
 This will force the OFI MTL to use the sockets provider.
 
+Special note for those packing MPI processes on to KNL nodes.  You will want
+to disable the uGNI BTL when running in this mode.  One way to do this at runtime 
+is to set the following environment variable:
+
+    % export OMPI_MCA_btl=self,vader,tcp
+
 ## Building and Testing OSU MPI benchmarks
 
 OSU provides a relatively simple set of MPI benchmark tests which are
