@@ -11,6 +11,8 @@
 
 ## Building on NERSC Edison/Cori systems
 
+Note that the GNI provider requires CLE 5.2up04 or later owing to GNI API features introduced in that release.
+
 Make sure you have the PrgEnv-gnu loaded.
 
 You will need to install your own autotools -the autoconf, automake, and libtool modules at NERSC don't work because the libtool macros needed by aclocal are installed in a different directory than where aclocal expects them.  A known combination of tools which works is 
