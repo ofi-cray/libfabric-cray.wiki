@@ -1,3 +1,6 @@
+This page is obsolete.  GNI Provider is now regularly tested against OSU
+built both with MPICH and Open MPI.
+
 OSU (MVAPICH home) has a small set of basic MPI tests which are good for sanity
 checking the GNI provider.  This page shows the status of these tests using the
 GNI provider with Open MPI.  Results are obtained either on the NERSC systems
