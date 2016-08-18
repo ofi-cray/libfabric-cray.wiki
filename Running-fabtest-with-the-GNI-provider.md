@@ -44,6 +44,7 @@ srun -N1 --ntasks-per-node=2 -l --multi-prog scalable.conf
 rm scalable.conf
 
 ```
+```
 $ salloc -N1
 $ ./test.sh
- 
+``` 
