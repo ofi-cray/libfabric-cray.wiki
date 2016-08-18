@@ -22,3 +22,28 @@ where `fi_pingpong` is the name of the fabtest you are trying to run, and 10.128
 ```
 % srun -n2 -N2 --multi-prog ./my_multi_prog_file
 ```
+
+Example running scalable_ep:
+test.sh
+```
+#!/bin/bash
+
+TEST=$1
+
+echo "running $TEST on $SLURM_NODELIST"
+
+export IP=`srun -N1 /sbin/ifconfig ipogif0 | grep "inet addr" | awk -F: '{ print $2}' | awk '{print $1}'`
+echo $IP
+
+cat <<EOT >> scalable.conf
+0      $TEST -f gni -s $IP
+1      $TEST -f gni $IP
+EOT
+
+srun -N1 --ntasks-per-node=2 -l --multi-prog scalable.conf
+rm scalable.conf
+
+```
+$ salloc -N1
+$ ./test.sh
+ 
