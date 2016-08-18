@@ -47,4 +47,5 @@ rm scalable.conf
 ```
 $ salloc -N1
 $ ./test.sh
+exit
 ``` 
