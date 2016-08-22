@@ -102,3 +102,7 @@ can be used
 
     % cd mpi/pt2pt
     % srun -n 2 -N 2 ./osu_latency
+
+## Known Issues ##
+
+The MPICH CH3 OFI Netmod uses an unscalable shutdown algorithm in ```MPI_Finalize```.  For applications with limited inter-node communication (nearest neighbor, etc) patterns this can be particularly problematic above 4K MPI processes.
