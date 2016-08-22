@@ -1,4 +1,4 @@
-This page describes how to build and run MPICH to test the libfabric GNI provider.
+This page describes how to build and run MPICH (CH3 device) to test the libfabric GNI provider.
 It is assumed the user is building MPICH on a Cray XC system like jupiter or edision/cori,
 and that you have built and installed a copy of libfabric.
 
