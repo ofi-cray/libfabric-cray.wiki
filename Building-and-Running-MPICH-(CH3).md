@@ -105,4 +105,4 @@ can be used
 
 ## Known Issues ##
 
-The MPICH CH3 OFI Netmod uses an unscalable shutdown algorithm in ```MPI_Finalize```.  For applications with limited inter-node communication (nearest neighbor, etc) patterns this can be particularly problematic above 4K MPI processes.
+The MPICH CH3 OFI Netmod uses an unscalable shutdown algorithm in ```MPI_Finalize```.  For applications with limited inter-node communication patterns (nearest neighbor, etc) this can be particularly problematic above 4K MPI processes.
