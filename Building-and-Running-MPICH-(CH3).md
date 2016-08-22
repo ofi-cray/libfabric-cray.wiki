@@ -9,7 +9,7 @@ Note this wiki describes building from the stable MPICH repo, not from devel.
 
 ***
 
-## Building and Installing MPICH (CH3 device)
+## Building and Installing MPICH
 
 First, if you don't already have a clone of MPICH
 
