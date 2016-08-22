@@ -1,12 +1,15 @@
 This page describes how to build and run MPICH to test the libfabric GNI provider.
-It is assumed the user is building MPICH on a Cray XC system like tiger or edision/cori,
+It is assumed the user is building MPICH on a Cray XC system like jupiter or edision/cori,
 and that you have built and installed a copy of libfabric.
+
+MPICH can be built to use the Cray PMI or SLURM PMI.  Differences in the build procedure
+using the two PMIs are highlighted below.
 
 Note this wiki describes building from the stable MPICH repo, not from devel.
 
 ***
 
-## Building and Installing MPICH
+## Building and Installing MPICH (CH3 device)
 
 First, if you don't already have a clone of MPICH
 
@@ -17,17 +20,35 @@ MPICH to work with Cray PMI.  The goal is to build MPICH such that it uses libfa
 and works with aprun or srun as the job launcher.  Note you will need libtool 2.4.4
 or higher to keep MPICH's configury happy.
 
-Get the Cray PMI related [patch file](https://gist.github.com/hppritcha/c0b074ff9f985b0ab0f0)
+If you wish to use the Cray PMI library, get the Cray PMI related [patch file](https://gist.github.com/hppritcha/c0b074ff9f985b0ab0f0) and apply it to the MPICH
+source
 
     % cd mpich
     % git am 0001-netmod-ofi-changes-to-be-able-to-use-cray-pmi.patch
+
+This patch step can be skipped if the SLURM PMI library will be used.
+Parts of the configuration procedure are the same whether using SLURM or Cray
+PMI:
+
     % ./autogen.sh
     % module load PrgEnv-gnu
     % export MPID_NO_PMI=yes
     % export MPID_NO_PM=yes
     % export USE_PMI2_API=yes
+
+For Cray PMI, set the LDFLAGS and LIBS environment variables as follows:
+
     % export LDFLAGS=`pkg-config --libs-only-L cray-pmi`
     % export LIBS=`pkg-config --libs-only-l cray-pmi`
+
+For SLURM PMI on Cori, set these environment variables as follows:
+
+    % export LDFLAGS="-L/usr/lib64/slurmpmi"
+    % export LIBS="-lpmi"
+
+In either case, the configure line needs to include the location the base of your libfabric install, as well 
+as specifying the OFI nemesis netmod:
+
     % ./configure --prefix=ompi_install_dir --with-ofi=your_libfabric_install_dir --with-device=ch3:nemesis:ofi
     % make -j 8 install
 
