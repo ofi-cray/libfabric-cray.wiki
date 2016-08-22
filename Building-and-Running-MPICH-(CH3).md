@@ -72,6 +72,11 @@ On systems using aprun, the application can be launched:
 
     % aprun -n 2 -N 1 /my_app
 
+IMPORTANT NOTE: If you are running on Cori and using the SLURM PMI library, you will
+need to set the LD_LIBRARY_PATH (MPICH compiler scripts doesn't rpath apparently):
+
+    % export LD_LIBRARY_PATH=/usr/lib64/slurmpmi:$LD_LIBRARY_PATH
+
 If you'd like to double check against the sockets provider, do the
 following
 
