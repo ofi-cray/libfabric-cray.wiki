@@ -47,5 +47,5 @@ rm scalable.conf
 ```
 ~/fabtests/bin $ salloc -N1
 ~/fabtests/bin $ ./test.sh ./fi_scalable_ep
-exit
+~/fabtests/bin $ exit
 ``` 
