@@ -27,7 +27,7 @@ you will need to configure Open MPI as follows
 
     % ./configure --prefix=ompi_install_dir --with-libfabric=your_libfabric_install_dir --enable-mpi-thread-multiple --disable-dlopen
 
-It is not necessary to specify ```--disable-dlopen```, but it facilitates double checking that binaries linked using the ```mpiccc``` script are in fact using the correct libraries.
+It is not necessary to specify ```--disable-dlopen```, but for testing libfabric, it facilitates double checking that binaries linked using the Open MPI ```mpiccc``` script are in fact using the correct libraries. 
 
 ## Running Open MPI with libfabric
 
