@@ -44,11 +44,11 @@ In addition, it is recommended to disable other portions of Open MPI that may al
 
     % export OMPI_MCA_btl=self,vader,tcp
 
-On Tiger, the application can be launched using srun:
+On Tiger and NERSC cori/edison, the application can be launched using srun:
 
     % srun -n 2 -N 2 ./my_app
 
-On systems using aprun, like NERSC edison/cori aprun can be used:
+On systems using aprun:
 
     % aprun -n 2 -N 1 /my_app
 
