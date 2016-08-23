@@ -29,6 +29,8 @@ For SLURM PMI on Cori, set these environment variables as follows:
     % export LDFLAGS="-L/usr/lib64/slurmpmi"
     % export LIBS="-lpmi"
 
+There is no patch to use MPICH/CH4 with Cray PMI.  
+
 The configure line needs to include the location the base of your libfabric install, as well
 as specifying the OFI nemesis netmod, and specifying use of the ```FI_MR_BASIC``` memory
 registration model:
