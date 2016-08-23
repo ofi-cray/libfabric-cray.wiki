@@ -53,13 +53,13 @@ For SLURM PMI on Cori, set these environment variables as follows:
 In either case, the configure line needs to include the location the base of your libfabric install, as well 
 as specifying the OFI nemesis netmod:
 
-    % ./configure --prefix=ompi_install_dir --with-ofi=your_libfabric_install_dir --with-device=ch3:nemesis:ofi
+    % ./configure --prefix=mpich_install_dir --with-ofi=your_libfabric_install_dir --with-device=ch3:nemesis:ofi
     % make -j 8 install
 
 Note if you are wanting to run MPI multi-threaded tests which use MPI_THREAD_MULTIPLE,
 you will need to configure MPICH as follows
 
-    % ./configure --prefix=ompi_install_dir --with-ofi=your_libfabric_install_dir --enable-threads=multiple --with-device=ch3:nemesis:ofi
+    % ./configure --prefix=mpich_install_dir --with-ofi=your_libfabric_install_dir --enable-threads=multiple --with-device=ch3:nemesis:ofi
 
 ## Running MPICH with libfabric
 
