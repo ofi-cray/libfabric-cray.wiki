@@ -10,7 +10,7 @@ First, if you don't already have a clone of Open MPI
 
     % git clone https://github.com/open-mpi/ompi.git
 
-This is the OMPI development repository.  If you want a more stable version, use https://github.com/open-mpi/ompi-release.git.  Don't use the default branch (v1.10).  Checkout the latest non-dev branch (e.g., v2.x).
+This is the OMPI development repository.  If you want a more stable version, use https://github.com/open-mpi/ompi-release.git.  Don't use the default branch (v1.10).  Checkout the latest non-dev branch (e.g., v2.x).  Alternatively, the official tarball release can be obtained at https://www.open-mpi.org/software/ompi/v2.0.  With the tarball release, one can skip the ```autogen.pl``` step in the build stage.
 
 Next, configure and build/install Open MPI.
 Note you will not want to try to build the Open MPI using
@@ -27,7 +27,7 @@ you will need to configure Open MPI as follows
 
     % ./configure --prefix=ompi_install_dir --with-libfabric=your_libfabric_install_dir --enable-mpi-thread-multiple --disable-dlopen
 
-It is not necessary to specify ```--disable-dlopen```, but it facilitates double checking that binaries linked using the ```mpiccc``` script are in fact using the correct libraries.
+It is not necessary to specify ```--disable-dlopen```, but for testing libfabric, it facilitates double checking that binaries linked using the Open MPI ```mpiccc``` script are in fact using the correct libraries. 
 
 ## Running Open MPI with libfabric
 
@@ -86,4 +86,4 @@ can be used
 
 You can use the `run_osu` script (https://github.com/ofi-cray/fab-utils/blob/master/scripts/benchmarks/run_osu) to test your libfabric library using the OSU benchmarks in a few configurations (works with aprun or srun).  You must pass the script the path to the OSU microbenchmarks directory and a path to your libfabric install.
 
-NOTE: When running the one-sided tests, you must set the environment variable `OMPI_MCA_osc` to `pt2pt`.
+NOTE: When running the one-sided tests, it is recommended to set the environment variable `OMPI_MCA_osc` to `pt2pt`.

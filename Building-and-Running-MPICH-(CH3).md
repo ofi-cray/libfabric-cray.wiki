@@ -34,9 +34,13 @@ PMI:
     % module load PrgEnv-gnu
     % export MPID_NO_PMI=yes
     % export MPID_NO_PM=yes
+
+If using Cray PMI, also set the following enviroment variable so that MPICH
+will be configured to use the PMI2 API.
+
     % export USE_PMI2_API=yes
 
-For Cray PMI, set the LDFLAGS and LIBS environment variables as follows:
+For the Cray PMI, set the LDFLAGS and LIBS environment variables as follows:
 
     % export LDFLAGS=`pkg-config --libs-only-L cray-pmi`
     % export LIBS=`pkg-config --libs-only-l cray-pmi`
