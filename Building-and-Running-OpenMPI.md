@@ -86,4 +86,4 @@ can be used
 
 You can use the `run_osu` script (https://github.com/ofi-cray/fab-utils/blob/master/scripts/benchmarks/run_osu) to test your libfabric library using the OSU benchmarks in a few configurations (works with aprun or srun).  You must pass the script the path to the OSU microbenchmarks directory and a path to your libfabric install.
 
-NOTE: When running the one-sided tests, you must set the environment variable `OMPI_MCA_osc` to `pt2pt`.
+NOTE: When running the one-sided tests, it is recommended to set the environment variable `OMPI_MCA_osc` to `pt2pt`.
