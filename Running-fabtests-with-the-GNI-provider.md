@@ -23,8 +23,8 @@ where `fi_pingpong` is the name of the fabtest you are trying to run, and 10.128
 % srun -n2 -N2 --multi-prog ./my_multi_prog_file
 ```
 
-Example running scalable_ep:
-test.sh
+Here's an example of a simple script to run a single fabtest (test.sh):
+
 ```
 #!/bin/bash
 
@@ -44,6 +44,9 @@ srun -N1 --ntasks-per-node=2 -l --multi-prog scalable.conf
 rm scalable.conf
 
 ```
+
+Then to run, say the scalable_ep test:
+
 ```
 ~/fabtests/bin $ salloc -N1
 ~/fabtests/bin $ ./test.sh ./fi_scalable_ep
