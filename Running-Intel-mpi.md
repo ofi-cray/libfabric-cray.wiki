@@ -5,6 +5,7 @@ also be available on the system. Intel MPI does not work with the Cray PMI libra
 
 This wiki assumes OFI libfabric 1.4 or higher has been built and installed on the system.
 See [building OFI libfabric with GNI provider](https://github.com/ofi-cray/libfabric-cray/wiki/GNI-provider-building-it).
+OFI libfabic can be downloaded from the [libfabric release page](https://github.com/ofiwg/libfabric/releases)
 
 ***
 
