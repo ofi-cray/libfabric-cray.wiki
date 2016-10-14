@@ -48,4 +48,4 @@ Another configure option to consider enables kdreg support in the GNI provider. 
 --with-kdreg=/opt/cray/kdreg/default
 ```
 
-
+## Workarounds for Cray XC systems running older CLE 5.2 versions
