@@ -27,8 +27,8 @@ while for edison it is
 
 Next load the Intel 17 and Intel MPI 2017 modules.  As of this writing, this would be
 
-    module load intel/17.0.0.042
-    module load impi/2017.beta
+    module load intel/17.0.0.098
+    module load impi/2017
 
 After loading the Intel MPI module, a third environment variable needs to be set to tell Intel MPI
 to use OFI libfabric:
