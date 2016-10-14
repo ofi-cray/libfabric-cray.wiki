@@ -51,5 +51,4 @@ Applications compiled with Intel MPI can be launched using SLURM's srun command.
 ## Known Issues ##
 
 There is currently a bug in the MPICH one-sided accumulate operation that results in
-a runtime error.  The issue is understood and should be fixed in an upcoming release of
-Intel MPI.
+a runtime error.  The issue is understood and is fixed in the IMPI 2017 U1 release.
