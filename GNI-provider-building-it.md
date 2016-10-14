@@ -49,3 +49,17 @@ Another configure option to consider enables kdreg support in the GNI provider. 
 ```
 
 ## Workarounds for Cray XC systems running older CLE 5.2 versions
+
+The GNI provider uses functionality from the uGNI library that is only available in CLE 5.2up04 and later.  However, since the only changes were in user space components (the uGNI library and gni_pub.h include files), it is possible build the GNI provider if you can install the ```cray-libugni``` ```cray-libugni-devel``` and ```cray-gni-headers``` RPMs from a newer release in a non-default location on your system.  You will need to manually edit the packages respective pkg-config config files to correctly return the alternate location for the install.  This later step is needed or the GNI provider configury will not be able to find the correct uGNI header files and libraries.  
+
+In addition to the install of these RPMS, you will also need to your ``PKG_CONFIG``` and ```LD_LIBRARY_PATH``` environment variables.  Assuming the RPMS are installed starting at some path A, the environment variables will need to be updated as follows:
+
+```
+export PKG_CONFIG_PATH=A/ugni/cray-version-number-for-package/lib64/pkgconfig:A/gni-headers/cray-version-number-for-package/lib64/pkgconfig:${PKG_CONFIG_PATH}
+export LD_LIBRARY_PATH=A/ugni/cray-version-number-for-packages/lib64:${LD_LIBRARY_PATH}
+```
+
+Users of your libfabric build will also need to pre-pend the path to the libugni.so to their LD_LIBRARY_PATH as well,
+assuming they are linking dynamically.
+
+A similar approach can be taken for using the kdreg configure option on Cray XC's not running CLE 6.0 or higher.
