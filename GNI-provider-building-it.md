@@ -12,6 +12,7 @@
 ## Building on NERSC Edison/Cori systems
 
 Note that the GNI provider requires CLE 5.2up04 or later owing to GNI API features introduced in that release.
+There are workarounds to build the GNI provider on Edison (running CLE 5.2up03 as of this update) which are described below.
 
 Make sure you have the PrgEnv-gnu loaded.
 
@@ -23,7 +24,7 @@ You will need to install your own autotools -the autoconf, automake, and libtool
 
 These packages should all be installed into the same location, i.e. you should use the same --prefix=MYINSTALLDIR argument when configuring/installing all three packages.
 
-Once you installed the packages and made sure that the MYINSTALLDIR/bin is at the front of your PATH, you're almost there.  From the top level directory of your libfabric-cray clone do:
+Once you installed the packages and made sure that the MYINSTALLDIR/bin is at the front of your PATH, you're almost there.  From the top level directory of your libfabric git clone do:
 
 ```
 ./autogen.sh
