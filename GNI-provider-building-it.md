@@ -32,7 +32,8 @@ Once you installed the packages and made sure that the MYINSTALLDIR/bin is at th
 make install
 ```
 
-As a sanity check, you may wish to configure to build the criterion tests.  See [Building-and-running-the-unit-tests-(gnitest)](https://github.com/ofi-cray/libfabric-cray/wiki/Building-and-running-the-unit-tests-(gnitest))
+As a sanity check, you may wish to configure to build the criterion tests.  See [Building-and-running-the-unit-tests-(gnitest)](https://github.com/ofi-cray/libfabric-cray/wiki/Building-and-running-the-unit-tests-(gnitest)).  Note that
+installation of [criterion](https://github.com/Snaipe/Criterion) itself is non-trivial.
 
 Note on many Cray systems (esp. with CLE 6) there are sufficient ibverbs related components installed to cause the libfabric configure to try to build the verbs provider, but in fact that is not the case.  To avoid build problems, it may be necessary to add the 
 
@@ -40,4 +41,11 @@ Note on many Cray systems (esp. with CLE 6) there are sufficient ibverbs related
 --disable-verbs
 ``` 
 option to the configure line.
+
+Another configure option to consider enables kdreg support in the GNI provider.  kdreg serves much the same purpose as the [ummunotify](https://lwn.net/Articles/343351/) device driver was to serve, but which was never accepted into mainline Linux.  In order to use kdreg, an application has to have a couple of header files from the kdreg devel rpm installed on the system.  Cray has only provided this devel rpm to customers as part of CLE 6.  To enable kdreg support in the GNI provider, the following configury option should be used
+
+```
+--with-kdreg=/opt/cray/kdreg/default
+```
+
 
