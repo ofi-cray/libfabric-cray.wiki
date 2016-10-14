@@ -25,7 +25,7 @@ while for edison it is
 
     % export I_MPI_PMI_LIBRARY=/opt/slurm/default/lib64/slurmpmi/libpmi.so
 
-Next load the Intel 17 and Intel MPI 2017 modules.  As of this writing, this would be
+Next load the Intel 17 and Intel MPI 2017 modules.  As of this writing, on NERSC edison system this would be
 
     module load intel/17.0.0.098
     module load impi/2017
