@@ -9,3 +9,7 @@ A successful run of `gnitest` is required for all pull requests.
 ### Building the gnitest on NERSC edison/cori systems
 
 There is a criterion v2.2.0 + patches installed on edison/cori.  Use the following configure option to pick up the Criterion version installed on Cori/Edison:`--with-criterion=/global/homes/h/hpp/criterion_install`.
+
+### For those using ALPS on a system with MAPN enabled ###
+
+Don't forget if you are using a Cray XC system running ALPS with MAPN enabled, you will need to add `--network` to the aprun command line.
