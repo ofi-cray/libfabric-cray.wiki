@@ -13,3 +13,6 @@ There is a criterion v2.2.0 + patches installed on edison/cori.  Use the followi
 ### For those using ALPS on a system with MAPN enabled ###
 
 Don't forget if you are using a Cray XC system running ALPS with MAPN enabled, you will need to add `--network` to the aprun command line.
+
+### For those using ALPS getting "Warning: Unable to initialize DLA..." ###
+Don't forget if you are using a Cray XC system running ALPS, you will need to add `-F exclusive` to the aprun command line.
