@@ -21,7 +21,7 @@ Don't forget to include gperftools/gperftools.h wrap the section of code you're 
 GS=-L"$PWD/lib/" LIBS=-lprofiler`
 
 ### Creating an executable for the CPU profiler from gperftools
-* We need to manually compile a separate source file with a main function since pprof uses the binary to generate the profiling output.  Using gnitest as the binary does not work.  Here is an example of how the source code should look https://github.com/ofi-cray/libfabric-cray/tree/master/prov/gni/contrib/buddy_test.c.  Note that you need to include `<gperftools/profiler.h>`.
+* We need to manually compile a separate source file with a main function since pprof uses the binary to generate the profiling output.  Using gnitest as the binary does not work.  Here is an example of how the source code should look https://github.com/ofi-cray/cray-tests/blob/master/contrib/buddy_test.c.  Note that you need to include `<gperftools/profiler.h>`.
 * Once you have your source code and your calls to `ProfilerStart("name.prof") and ProfilerStop()` where you want them and have built libfabric in `$PWD/libfabric-build` compile it like this on tiger:
 ``gcc -fno-omit-frame-pointer -Wall  `pkg-config cray-ugni --cflags --libs` `pkg-config cray-gni-headers --cflags --libs` `pkg-config cray-udreg --cflags --libs` -I $PWD/gperftools-build/include/ -I $PWD/libfabric-cray/include/ -I $PWD/prov/gni/include/ -L$PWD/libfabric-build/lib/ -L$PWD/gperftools-build/lib/ -I $PWD/libfabric-cray -lfabric -lprofiler buddy_test.c -o buddy_test $PWD/libfabric-build/lib/libfabric.a``
 
