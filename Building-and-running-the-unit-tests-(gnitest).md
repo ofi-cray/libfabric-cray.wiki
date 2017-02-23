@@ -10,6 +10,12 @@ A successful run of `gnitest` is required for all pull requests.
 
 There is a criterion v2.2.0 + patches installed on edison/cori.  Use the following configure option to pick up the Criterion version installed on Cori/Edison:`--with-criterion=/global/homes/h/hpp/criterion_install`.
 
+Note that owing to the way SLURM is configured at NERSC, as well as other Cray customer sites using SLURM, the following srun args option needs to be changed in the run_gnitest script:
+```
+args="-N1 --exclusive --cpu_bind=none -t00:20:00 --ntasks=1 --cpus-per-task=8"
+```
+to avoid hangs and errors due to resource allocation failures. 
+
 ### For those using ALPS on a system with MAPN enabled ###
 
 Don't forget if you are using a Cray XC system running ALPS with MAPN enabled, you will need to add `--network` to the aprun command line.
