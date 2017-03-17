@@ -32,4 +32,6 @@ We need to build libfabric and the application with the gcc flag `-fno-omit-fram
 * Wrap the section of code you're interested in in ProfilerStart("ProfileName.prof") and ProfilerStop().
 * _Remember that if the job runs multiple ranks/threads/messageSizes and the ProfileName.prof is named the same for each rank/thread/messageSize the last instance to run will stomp on all the other profiles._
 
-There are many more output types and additional options for using the profiler that can be found here: http://htmlpreview.github.com/?https://github.com/gperftools/gperftools/blob/master/docs/cpuprofile.html.
+### Notes
+* The cpu profiler should work with multiple threads, according to the gperf documentation. However, sometimes the profiles show calls to pthread routines even if the `ProfileStart` and `ProfileStop` calls are wrapped around code that doesn't call into pthread.
+* There are many more output types and additional options for using the profiler that can be found here: http://htmlpreview.github.com/?https://github.com/gperftools/gperftools/blob/master/docs/cpuprofile.html.
