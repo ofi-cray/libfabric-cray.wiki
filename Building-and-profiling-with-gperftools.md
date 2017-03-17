@@ -21,8 +21,8 @@ We need to build libfabric and the application with the gcc flag `-fno-omit-fram
 
 ### Running the executable
 * To profile the entire application: `export CPUPROFILE=ProfileName.prof`
-* `export CPUPROFILE_FREQUENCY=1000000 (this can be increased to have the profiler peek at the top of the call stack more frequently)`
-* Run it
+* `export CPUPROFILE_FREQUENCY=1000000` (this can be increased to have the profiler peek at the top of the call stack more frequently)
+* Run it manually or with a job launcher
 
 ### Using pprof
 `pprof --text a.out buddy.test`
