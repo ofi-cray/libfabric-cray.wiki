@@ -1,10 +1,20 @@
-We have a set of unit tests in `prov/gni/test` written for the Criterion framework (https://github.com/Snaipe/Criterion).  As of `fcfcfed`, we are using version 2.2.0.  Prior to that we used version 1.2.2.  To build the tests, configure with `--with-criterion=/path/to/criterion`.  The unit tests are run from a single program called `gnitest`.
+We have a set of unit tests in `prov/gni/test` written for the Criterion framework (https://github.com/Snaipe/Criterion).  To build the tests, configure with `--with-criterion=/path/to/criterion`.  The unit tests are run from a single program called `gnitest`.
+
+A successful run of `gnitest` is required for all pull requests.
+
+| Criterion version | commit sha |
+| ----------------- |:----------:|
+| 2.3.1 | [73b7ac5](https://github.com/ofi-cray/libfabric-cray/commit/73b7ac5285ee81896eb9ab87369e0aad12101869) |
+| 2.2.0 | [fcfcfed](https://github.com/ofi-cray/libfabric-cray/commit/fcfcfed4f3750a48b5c021561952fb9e9f058a97) |
+| 1.2.2 | |
 
 All unit tests run on a single node; data transfer operations happen between different endpoints on the same node (in the same process).  In the same directory, there is a simple script called `run_gnitest` that launches the job on a node of a Cray XC with the recommended arguments for aprun or srun.
 
-Note that as of version 2.2.0, by default criterions runs tests in parallel across the cores of your machine.  Our unit tests were not designed to do that (e.g., because they may consume all the NIC resources on a node), so the tests must be run with concurrency 1.  The `run_gnitest` script does this for you, but if you run `gnitest` by hand, you need to pass the `-j1`.  Alternatively, you can set the environment variable `CRITERION_JOBS=1` in your shell.
+#### Caveats
 
-A successful run of `gnitest` is required for all pull requests.
+As of version 2.2.0, by default Criterion runs tests in parallel across the cores of your machine.  Our unit tests were not designed to do that (e.g., because they may consume all the NIC resources on a node), so the tests must be run with concurrency 1.  The `run_gnitest` script does this for you, but if you run `gnitest` by hand, you need to pass the `-j1`.  Alternatively, you can set the environment variable `CRITERION_JOBS=1` in your shell.
+
+As of version 2.3.1, for some reason the Criterion framework runs the `PRE_ALL` report hook twice (from two different pids) even if `-j1` is specified.  To get around this, you need to set some PMI environment variables.  Again, if you use the `run_gnitest` script, all is good.  Otherwise set PMI_NO_PREINITIALIZE=1 and PMI_NO_FORK=1.
 
 ### Building Criterion
 
