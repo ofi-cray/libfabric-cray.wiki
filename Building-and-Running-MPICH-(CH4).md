@@ -11,8 +11,7 @@ using the two PMIs are highlighted below.
 
 First, if you don't already have a clone of MPICH
 
-    % git clone git://git.mpich-dev.org/mpich.git
-    % git checkout ch4/stable
+    % git clone git@github.com:pmodels/mpich.git
 
 Next, configure and build/install MPICH.  Note you will need libtool 2.4.4
 or higher to keep MPICH's configury happy.  The following has been used
