@@ -23,6 +23,7 @@ you'll need to apply this [patch](https://gist.github.com/hppritcha/8b3a5734feb6
 
 After applying the patch, the following steps can be used to configure MPICH CH4:
 
+    % module load PrgEnv-gnu
     %./autogen.sh
     %./configure CFLAGS="-DMPIDI_CH3_HAS_NO_DYNAMIC_PROCESS" --with-pmi=cray --with-pm=none 
       --prefix=<path-to-mpich-install> --with-ofi=<path-to-ofi-libfabric-install>
