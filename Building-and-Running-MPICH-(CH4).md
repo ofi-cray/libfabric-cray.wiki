@@ -14,8 +14,22 @@ First, if you don't already have a clone of MPICH
     % git clone git@github.com:pmodels/mpich.git
 
 Next, configure and build/install MPICH.  Note you will need libtool 2.4.4
-or higher to keep MPICH's configury happy.  If you intend to use Cray PMI,
+or higher to keep MPICH's configury happy.  
+
+### Building using Cray PMI
+
+If you intend to use Cray PMI,
 you'll need to apply this [patch](https://gist.github.com/hppritcha/8b3a5734feb6d58a42000a103b314ea0) first.
+
+After applying the patch, the following steps can be used to configure MPICH CH4:
+
+    %./autogen.sh
+    %./configure CFLAGS="-DMPIDI_CH3_HAS_NO_DYNAMIC_PROCESS" --with-pmi=cray --with-pm=none 
+      --prefix=<path-to-mpich-install> --with-ofi=<path-to-ofi-libfabric-install>
+    % make -j install
+
+
+### Build Using SLURM PMI
 
 The following has been used to configure MPICH CH4 on Cray XC systems with SLURM PMI installed:
 
