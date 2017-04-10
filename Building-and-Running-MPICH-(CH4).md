@@ -15,7 +15,7 @@ First, if you don't already have a clone of MPICH
 
 Next, configure and build/install MPICH.  Note you will need libtool 2.4.4
 or higher to keep MPICH's configury happy.  If you intend to use Cray PMI,
-you'll need to apply this (patch)[https://gist.github.com/hppritcha/8b3a5734feb6d58a42000a103b314ea0] first.
+you'll need to apply this [patch](https://gist.github.com/hppritcha/8b3a5734feb6d58a42000a103b314ea0) first.
 
 The following has been used to configure MPICH CH4 on Cray XC systems with SLURM PMI installed:
 
