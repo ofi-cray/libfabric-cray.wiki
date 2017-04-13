@@ -32,32 +32,10 @@ After applying the patch, the following steps can be used to configure MPICH CH4
 
 ### Build Using SLURM PMI
 
-The following has been used to configure MPICH CH4 on Cray XC systems with SLURM PMI installed:
-
-    % ./autogen.sh
-    % module load PrgEnv-gnu
-    % export MPID_NO_PMI=yes
-    % export MPID_NO_PM=yes
-    % export USE_PMI2_API=yes
-
-For SLURM PMI on Cori, set these environment variables as follows:
-
-    % export LDFLAGS="-L/usr/lib64/slurmpmi"
-    % export LIBS="-lpmi"
-
-There is no patch to use MPICH/CH4 with Cray PMI.  
-
-The configure line needs to include the location the base of your libfabric install, as well
-as specifying the OFI nemesis netmod, and specifying use of the ```FI_MR_BASIC``` memory
-registration model:
-
-    % ./configure --prefix=mpich_install_dir --with-libfabric=path_to_libfabric_install --with-device=ch4:ofi --with-ch4-netmod-ofi-args=mr-basic
-    % make -j 8 install
+There does not appear to be any way currently to build MPICH with CH4 support and SLURM, or at least I've not been able to figure out how to do it.
 
 Note if you are wanting to run MPI multi-threaded tests which use MPI_THREAD_MULTIPLE,
-you will need to configure MPICH as follows
-
-    % ./configure --prefix=mpich_install_dir --with-ofi=your_libfabric_install_dir --enable-threads=multiple --with-device=ch4:ofi --with-ch4-netmod-ofi-args=mr-basic
+you will need to add ```--enable-threads-multiple``` to the configure line.
 
 ## Running MPICH with libfabric
 
@@ -70,18 +48,13 @@ On Tiger and NERSC edison/cori, the application can be launched using srun:
 
     % srun -n 2 -N 2 ./my_app
 
-IMPORTANT NOTE: If you are running on Cori and using the SLURM PMI library, you will
-need to set the LD_LIBRARY_PATH (MPICH compiler scripts doesn't rpath apparently):
-
-    % export LD_LIBRARY_PATH=/usr/lib64/slurmpmi:$LD_LIBRARY_PATH
-
 If you'd like to double check against the sockets provider, do the
 following
 
     % export MPIR_CVAR_OFI_USE_PROVIDER=sockets
     % srun -n 2 -N 2 ./my_app
 
-This will force the OFI netmod to use the sockets provider.
+This will force the OFI CH4 netmod to use the sockets provider.
 
 ## Building and Testing OSU MPI benchmarks
 
@@ -103,4 +76,4 @@ can be used
 
 ## Known Issues ##
 
-The MPICH CH4 OFI Netmod is under active development.  Expect suprises, hangs, etc. when using the OFI CH4 netmod, especially with the GNI provider.
+The MPICH CH4 OFI MPI one-sided doesn't work with the OSU one-sided tests.  This owes to the fact that OSU uses ```MPI_Win_Allocate``` and currently that doesn't work for providers that only support ```FI_MR_BASIC```.  At this writing, none of the OSU one-sided tests pass with the GNI provider.
