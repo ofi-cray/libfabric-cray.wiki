@@ -78,3 +78,5 @@ can be used
 ## Known Issues ##
 
 The MPICH CH4 OFI MPI one-sided doesn't work with the OSU one-sided tests.  This owes to the fact that OSU uses ```MPI_Win_Allocate``` and currently that doesn't work for providers that only support ```FI_MR_BASIC```.  At this writing, none of the OSU one-sided tests pass with the GNI provider.
+
+The osu_ibcast test fails when run using more than 4 processors.  It fails with both the GNI and sockets provider so it's most likely a bug higher up in the MPICH's non-blocking collectives implementation.
