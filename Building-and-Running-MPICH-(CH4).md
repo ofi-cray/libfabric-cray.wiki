@@ -2,8 +2,7 @@ This page describes how to build and run MPICH (CH4 device) to test the libfabri
 It is assumed the user is building MPICH on a Cray XC system like jupiter or edision/cori,
 and that you have built and installed a copy of libfabric.
 
-MPICH can be built to use the Cray PMI or SLURM PMI.  Differences in the build procedure
-using the two PMIs are highlighted below.
+MPICH/CH4 can be built to use the Cray PMI.
 
 ***
 
@@ -29,13 +28,12 @@ After applying the patch, the following steps can be used to configure MPICH CH4
       --prefix=<path-to-mpich-install> --with-libfabric=<path-to-ofi-libfabric-install> --with-device=ch4:ofi
     % make -j install
 
+Note if you are wanting to run MPI multi-threaded tests which use MPI_THREAD_MULTIPLE,
+you will need to add ```--enable-threads-multiple``` to the configure line.
 
 ### Build Using SLURM PMI
 
 There does not appear to be any way currently to build MPICH with CH4 support and SLURM, or at least I've not been able to figure out how to do it.
-
-Note if you are wanting to run MPI multi-threaded tests which use MPI_THREAD_MULTIPLE,
-you will need to add ```--enable-threads-multiple``` to the configure line.
 
 ## Running MPICH with libfabric
 
