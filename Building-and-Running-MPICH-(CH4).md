@@ -12,13 +12,15 @@ First, if you don't already have a clone of MPICH
 
     % git clone git@github.com:pmodels/mpich.git
 
+Make sure that your clone has PR [2557](https://github.com/pmodels/mpich/pull/2557).
+
 Next, configure and build/install MPICH.  Note you will need libtool 2.4.4
 or higher to keep MPICH's configury happy.  
 
 ### Building using Cray PMI
 
 If you intend to use Cray PMI,
-you'll need to apply these two patches:[patch0](https://gist.github.com/hppritcha/8b3a5734feb6d58a42000a103b314ea0), [patch1](https://gist.github.com/hppritcha/a14773ebfa29e20da04a4163cef61779)
+you'll need to apply these two patches:[patch0](https://gist.github.com/hppritcha/a14773ebfa29e20da04a4163cef61779), [patch1](https://gist.github.com/hppritcha/2c2f6280408d8668beac23e4537f045d)
 
 After applying the patch, the following steps can be used to configure MPICH CH4:
 
@@ -44,6 +46,7 @@ First you will need to build an MPI app using MPICH's compiler wrapper:
 
 On Tiger and NERSC edison/cori, the application can be launched using srun:
 
+    % export MPIR_CVAR_OFI_USE_PROVIDER=gni
     % srun -n 2 -N 2 ./my_app
 
 If you'd like to double check against the sockets provider, do the
@@ -52,7 +55,7 @@ following
     % export MPIR_CVAR_OFI_USE_PROVIDER=sockets
     % srun -n 2 -N 2 ./my_app
 
-This will force the OFI CH4 netmod to use the sockets provider.
+This will force the OFI CH4 netmod to use the sockets provider.  Note it seems that the default behavior of the CH4/OFI device is to pick up the **sockets** provider.
 
 ## Building and Testing OSU MPI benchmarks
 
