@@ -20,7 +20,7 @@ or higher to keep MPICH's configury happy.
 ### Building using Cray PMI
 
 If you intend to use Cray PMI,
-you'll need to apply these two patches:[patch0](https://gist.github.com/hppritcha/a14773ebfa29e20da04a4163cef61779), [patch1](https://gist.github.com/hppritcha/2c2f6280408d8668beac23e4537f045d)
+you may need to apply these two patches:[patch0](https://gist.github.com/hppritcha/a14773ebfa29e20da04a4163cef61779), [patch1](https://gist.github.com/hppritcha/2c2f6280408d8668beac23e4537f045d).  If you are pulling in a fresh copy of MPICH after April 14, 2017, you do not need to apply these patches.
 
 After applying the patches, the following steps can be used to configure MPICH CH4:
 
