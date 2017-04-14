@@ -39,7 +39,13 @@ There does not appear to be any way currently to build MPICH with CH4 support an
 
 ## Running MPICH with libfabric
 
-First you will need to build an MPI app using MPICH's compiler wrapper:
+First, don't forget the KVS related thingy that results from using Cray PMI.  You need to set an environment variable to pacify Cray PMI.
+
+```
+export PMI_MAX_KVS_ENTRIES=1000000
+```
+
+Second you will need to build an MPI app using MPICH's compiler wrapper:
 
     % export PATH=mpich_install_dir/bin:${PATH}
     % mpicc -o my_app my_app.c
