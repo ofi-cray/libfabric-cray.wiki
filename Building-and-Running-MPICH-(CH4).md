@@ -35,7 +35,7 @@ you will need to add ```--enable-threads-multiple``` to the configure line.
 
 ### Build Using SLURM PMI
 
-There does not appear to be any way currently to build MPICH with CH4 support and SLURM, or at least I've not been able to figure out how to do it.
+There does not appear to be any way currently to build MPICH with CH4 support and SLURM PMI, or at least I've not been able to figure out how to do it.
 
 ## Running MPICH with libfabric
 
