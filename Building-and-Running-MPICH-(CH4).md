@@ -10,12 +10,12 @@ MPICH/CH4 can be built to use the Cray PMI.
 
 First, if you don't already have a clone of MPICH
 
-    % git clone git@github.com:pmodels/mpich.git
+    % git clone --recurse-submodules git@github.com:pmodels/mpich.git
 
 Make sure that your clone has PR [2557](https://github.com/pmodels/mpich/pull/2557).
 
-Next, configure and build/install MPICH.  Note you will need libtool 2.4.4
-or higher to keep MPICH's configury happy.  
+Next, configure and build/install MPICH.  Note you will need [automake 1.15+](https://ftp.gnu.org/gnu/automake/), [autoconf 2.67+](https://ftp.gnu.org/gnu/autoconf/), and [libtool 2.4.4+](https://ftp.gnu.org/gnu/libtool/)
+to keep MPICH's configury happy. 
 
 ### Building using Cray PMI
 
